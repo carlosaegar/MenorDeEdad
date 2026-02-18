@@ -1,13 +1,67 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-  //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-  // to see how IntelliJ IDEA suggests fixing it.
-  IO.println(String.format("Hello and welcome!"));
+/*14. Ejercicio práctico: Implementa un método que reciba una lista de objetos
+Persona y elimine todas las personas menores de 18 años usando Iterator
+ */
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Scanner;
 
-  for (int i = 1; i <= 5; i++) {
-    //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-    // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-    IO.println("i = " + i);
-  }
+class Persona {
+    private String nombre;
+    private int edad;
+
+    public Persona(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    public int getEdad() { return edad; }
+
+    @Override
+    public String toString() {
+        return nombre + " (" + edad + " años)";
+    }
+}
+
+public class MenorDeEdad {
+
+    public static void main(String[] args) {
+        try (Scanner sc = new Scanner(System.in)) {
+            List<Persona> listaPersonas = new ArrayList<>();
+
+            System.out.println("Introduce los 'Nombre, Edad',(Escribe 'salir' para terminar);  ");
+
+            while (true) {
+                String entrada = sc.nextLine();
+
+                if (entrada.equalsIgnoreCase("salir")) break;
+
+                try {
+                    String[] partes = entrada.split(",");
+
+                    String nombre = partes[0].trim();
+                    int edad = Integer.parseInt(partes[1].trim());
+
+                    listaPersonas.add(new Persona(nombre, edad));
+                } catch (Exception e) {
+                    System.out.println("Error");
+                }
+            }
+
+            System.out.println("Lista completa: " + listaPersonas);
+
+            eliminarMenores(listaPersonas);
+
+            System.out.println("Lista sin menores: " + listaPersonas);
+        }
+    }
+
+    public static void eliminarMenores(List<Persona> personas) {
+        Iterator<Persona> it = personas.iterator();
+        while (it.hasNext()) {
+            if (it.next().getEdad() < 18) {
+                it.remove();
+            }
+        }
+    }
 }
